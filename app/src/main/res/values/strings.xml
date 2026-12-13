@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">刷卡提醒</string>
+    <string name="accessibility_service_label">刷卡提醒实时检测</string>
+    <string name="accessibility_service_description">检测荣耀钱包刷卡页面是否出现，仅比较应用包名，不读取屏幕内容。</string>
+    <string name="widget_description">点击后开启 3 分钟刷卡识别。</string>
+    <string name="widget_stamp_morning">上</string>
+    <string name="widget_stamp_evening">下</string>
+    <string name="widget_stamp_rest">休</string>
+    <string name="widget_stamp_leave">假</string>
+    <string name="widget_hint_tap">点击识别</string>
+    <string name="widget_hint_done">今日完成</string>
+    <string name="widget_hint_leave">休假中</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 已盖印章:2dp 品牌绿实线圆,内侧一圈淡绿(对应渲染稿的 inset 阴影)。 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <stroke
+                android:width="2dp"
+                android:color="@color/widget_brand" />
+        </shape>
+    </item>
+    <item
+        android:bottom="2dp"
+        android:left="2dp"
+        android:right="2dp"
+        android:top="2dp">
+        <shape android:shape="oval">
+            <stroke
+                android:width="2.6dp"
+                android:color="@color/widget_brand_tint" />
+        </shape>
+    </item>
+</layer-list>

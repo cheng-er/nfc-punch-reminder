@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 识别中:卡面 + 2dp 品牌绿内描边(GradientDrawable 的描边画在边界以内)。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/widget_paper" />
+    <stroke
+        android:width="2dp"
+        android:color="@color/widget_brand" />
+    <corners android:radius="16dp" />
+</shape>

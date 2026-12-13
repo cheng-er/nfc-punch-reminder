@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 识别中的未盖印章:1.6dp 品牌绿虚线圆(定稿 G)。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <stroke
+        android:width="1.6dp"
+        android:color="@color/widget_brand"
+        android:dashWidth="2.6dp"
+        android:dashGap="2dp" />
+</shape>

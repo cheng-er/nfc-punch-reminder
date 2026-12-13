@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    桌面组件"工卡印章"(1×1)。默认显示"工作日、都未打",同时用作 previewLayout。
+    运行时只切换子视图可见性和卡面背景(PunchWidgetProvider + PunchWidgetFace),
+    倾斜角度写死在"已盖"印章上;颜色全部来自 values / values-night。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:clickable="true"
+    android:focusable="true">
+
+    <ImageView
+        android:id="@+id/widget_hole"
+        android:layout_width="16dp"
+        android:layout_height="4dp"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="6dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/widget_hole" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingTop="8dp">
+
+        <!-- 高度随可见内容:双章 25dp、大印章 30dp,下接提示行 5dp 间距(与定稿一致)。 -->
+        <FrameLayout
+            android:id="@+id/widget_stamp_area"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:id="@+id/widget_stamps"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:layout_marginEnd="5dp">
+
+                    <TextView
+                        android:id="@+id/widget_stamp_morning_off"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:background="@drawable/widget_stamp_off"
+                        android:fontFamily="serif"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="@string/widget_stamp_morning"
+                        android:textColor="@color/widget_faint"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/widget_stamp_morning_capturing"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:background="@drawable/widget_stamp_off_capturing"
+                        android:fontFamily="serif"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="@string/widget_stamp_morning"
+                        android:textColor="@color/widget_brand"
+                        android:textSize="11sp"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/widget_stamp_morning_on"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:background="@drawable/widget_stamp_on"
+                        android:fontFamily="serif"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:rotation="-12"
+                        android:text="@string/widget_stamp_morning"
+                        android:textColor="@color/widget_brand"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:layout_width="25dp"
+                    android:layout_height="25dp">
+
+                    <TextView
+                        android:id="@+id/widget_stamp_evening_off"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:background="@drawable/widget_stamp_off"
+                        android:fontFamily="serif"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="@string/widget_stamp_evening"
+                        android:textColor="@color/widget_faint"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/widget_stamp_evening_capturing"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:background="@drawable/widget_stamp_off_capturing"
+                        android:fontFamily="serif"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="@string/widget_stamp_evening"
+                        android:textColor="@color/widget_brand"
+                        android:textSize="11sp"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/widget_stamp_evening_on"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:background="@drawable/widget_stamp_on"
+                        android:fontFamily="serif"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:rotation="9"
+                        android:text="@string/widget_stamp_evening"
+                        android:textColor="@color/widget_brand"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/widget_stamp_rest"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center"
+                android:background="@drawable/widget_stamp_rest"
+                android:fontFamily="serif"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:rotation="-8"
+                android:text="@string/widget_stamp_rest"
+                android:textColor="@color/widget_rest"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/widget_stamp_leave"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center"
+                android:background="@drawable/widget_stamp_leave"
+                android:fontFamily="serif"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:rotation="-8"
+                android:text="@string/widget_stamp_leave"
+                android:textColor="@color/widget_leave"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/widget_hint_row"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- 提示文字按定稿规格为 10sp(不得小于 10sp),低于 lint 的 11sp 建议值,故对这三行忽略 SmallSp。 -->
+            <ImageView
+                android:id="@+id/widget_hint_dot"
+                android:layout_width="5dp"
+                android:layout_height="5dp"
+                android:layout_marginEnd="3dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/widget_dot"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/widget_hint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="@string/widget_hint_tap"
+                android:textColor="@color/widget_hint"
+                android:textFontWeight="600"
+                android:textSize="10sp"
+                tools:ignore="SmallSp"
+                android:visibility="visible" />
+
+            <TextView
+                android:id="@+id/widget_hint_brand"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="@string/widget_hint_done"
+                android:textColor="@color/widget_brand"
+                android:textFontWeight="600"
+                android:textSize="10sp"
+                tools:ignore="SmallSp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/widget_hint_leave"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="@string/widget_hint_leave"
+                android:textColor="@color/widget_leave"
+                android:textFontWeight="600"
+                android:textSize="10sp"
+                tools:ignore="SmallSp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

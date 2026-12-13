@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 与 ui/theme/Theme.kt 中浅色 background 保持一致。 -->
+    <color name="window_background">#F5F6F7</color>
+
+    <!-- 桌面组件"工卡印章"(浅色);深色见 values-night。 -->
+    <color name="widget_paper">#FBFAF7</color>
+    <color name="widget_hole">#E2E0DA</color>
+    <color name="widget_faint">#C4C7CA</color>
+    <color name="widget_brand">#1F7A4D</color>
+    <color name="widget_brand_tint">#221F7A4D</color>
+    <color name="widget_rest">#7A8086</color>
+    <color name="widget_leave">#3A6E8F</color>
+    <color name="widget_hint">#5F6368</color>
+</resources>
